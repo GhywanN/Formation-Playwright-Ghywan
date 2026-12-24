@@ -1,0 +1,4 @@
+{
+    "cucmember.features": ["features/**/*.feature"],
+    "cucember.glue":["steps/**/*.ts"],
+}
