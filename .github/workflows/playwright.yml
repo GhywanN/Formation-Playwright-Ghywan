@@ -14,4 +14,4 @@ jobs:
           node-version: lts/*
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm playwright test
+      - run: npm test
