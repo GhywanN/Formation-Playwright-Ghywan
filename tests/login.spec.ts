@@ -15,21 +15,21 @@ test.describe('Login tests',() => {
         await expect(page.getByText('Products', { exact: true })).toHaveText('Products');
     });
 
-    test.skip('Login avec compte bloqué', async({ page }) => {
+    test('Login avec compte bloqué', async({ page }) => {
         const loginPage = new LoginPage(page);
         await loginPage.gotosaucedemo();
         await loginPage.login(connexion.username_locked, connexion.password); 
         await expect(loginPage.errorMessage).toContainText('Sorry, this user has been locked out');
     });
 
-    test.skip('Mauvais mot de passe', async({ page }) => {
+    test('Mauvais mot de passe', async({ page }) => {
         const loginPage = new LoginPage(page);
         await loginPage.gotosaucedemo();
         await loginPage.login('standard_user', '123');
         await page.locator('#login-button').click(); 
         await expect(loginPage.errorMessage).toContainText('Epic sadface: Username and password do not match any user in this service');
     });
-    test.skip('Login avec plusieurs combinaisons', async({ page }) => {
+    test('Login avec plusieurs combinaisons', async({ page }) => {
         const loginPage = new LoginPage(page);
         await loginPage.gotosaucedemo();
 
